@@ -1,36 +1,46 @@
-# CAD part presence demo
+# CAD Part Presence Checker
 
-An interactive sample for the Viz Expert AI developer intern assignment. It reads the CAD image, its pixel-label mask, the JSON part-to-pixel map, and a physical photo. It colors each mapped CAD region and highlights the corresponding expected region on the real photo.
+An interactive sample for the Viz Expert AI developer intern assignment. It maps CAD-mask pixel IDs to part names, then compares each expected part with a physical photo. The default analysis uses a local vision-language model through Ollama; a classic OpenCV texture/edge baseline is also available.
 
-## Run it
+## Run the app from Bash
 
-The supplied ZIP is extracted in \`assignment_data\`. Start the app from the project folder:
+From the project folder, create and activate a Python environment, install the project packages, and start Streamlit:
 
-\`\`\`powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
-\`\`\`
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
 
-By default, the app opens the included sample. The supplied files map as follows:
+On Windows Git Bash, activate the environment with:
 
-- CAD render: \`FG_00.png\`
-- Part mask: \`Mask_00_00.bmp\`
-- Part map: \`0000.json\`
-- Real photo: choose one of \`BG_00_TestImage.png\`, \`BG_00_TestImage2.png\`, or \`BG_00_TestImage3.png\`
+```bash
+source .venv/Scripts/activate
+```
 
-The initial test image has a missing front fastener. The app should flag the mapped washer and nut regions at that position as absent. Select another real photo to compare the other supplied examples. To use different files, choose **Upload files** in the sidebar and select the four matching inputs.
+The included assignment sample is selected by default. Choose a different supplied real photo in the sidebar or upload a matching CAD image, mask, JSON map, and physical photo.
 
-## Results and evidence
+## Enable the local AI mode
 
-- **Present**: the expected mask region in the real photo has enough local texture/edge evidence.
-- **Absent**: the expected mask region has very little visual evidence.
-- **Uncertain**: the score is near the configured threshold.
-- **Not visible in CAD mask**: the JSON lists the part, but its pixel value does not occur in the supplied mask.
-- **Too small to inspect**: the mask contains the value, but the labeled region is too small or thin to assess reliably.
+The AI mode runs on your computer through [Ollama](https://ollama.com/); it does not use a paid API or send images to a remote service. Use Ollama 0.12.7 or newer, install it, and download a vision model once:
 
-Green means present, red means absent, and amber means review. The app shows the part table and offers downloads for the JSON results and an annotated comparison PNG that can be submitted as the assignment screenshot.
+```bash
+ollama pull qwen3-vl:4b
+```
 
-## Limits
+Keep Ollama running, start the Streamlit app, and select **Local AI vision (Ollama)**. The default model is `qwen3-vl:4b`; a smaller `qwen3-vl:2b` can be entered in the sidebar if the computer has limited memory. The model files require a one-time download, but there is no API charge.
 
-This baseline uses the mask coordinates directly, so the CAD and real images must show the part from the same view and framing. It uses local texture and edge strength to tell a detailed fastener from a blank surface; it is intended as an inspectable demo, not a validated production detector. In the supplied first test image it flags stencil values 10 and 24, which map to the missing fastener. Three JSON values do not appear in the mask, and one remaining region is too small to inspect; the app reports those cases explicitly instead of guessing present or absent.
+The AI receives the CAD render, a numbered CAD mask overlay, and the real photo. It returns per-part status, confidence, visual evidence, and an optional observed location box. Statuses are **Present**, **Absent**, **Misaligned**, or **Uncertain**. Parts missing from the mask or too small to inspect are reported separately from the model result.
 
-For other camera setups, calibrate and register the real photo to CAD before comparing regions. See [ARCHITECTURE.md](ARCHITECTURE.md) for the high-level design for placement and dimension checking.
+## Classic CV baseline
+
+Select **Classic CV baseline** when Ollama is unavailable. This keeps the original OpenCV texture/edge heuristic. It assumes the real photo and CAD share the same view and framing; it can mistake panel texture for a small component and cannot identify a shifted part reliably.
+
+## Results and limits
+
+Both modes show the CAD reference, the real-photo findings, and a part-by-part table. The app can download the results as JSON and the annotated comparison image. In AI mode, orange boxes mark model-located parts it judged misaligned; confidence and the model's short evidence note appear in the table.
+
+The local VLM is a zero-shot assistant, not a model trained on this assembly. Its judgments can be wrong, especially for tiny, occluded, or visually similar parts. The supplied images are not enough to train a dependable custom detector. Review uncertain results and validate against labeled photos from the intended camera setup before using the output as an inspection decision. The app does not measure physical dimensions.
+
+For accurate position and dimension checks, see [ARCHITECTURE.md](ARCHITECTURE.md). That design uses camera calibration and registration, part detection/association, and calibrated depth or 3D scans where physical measurements are required.

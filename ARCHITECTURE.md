@@ -15,6 +15,7 @@
 
 - Calibrate the camera with a checkerboard or fiducial target; rectify lens distortion and estimate image scale/depth where possible.
 - Detect the assembly and register it to CAD using fiducials, known fixture geometry, or robust global features. If the part moves in depth, use multiple calibrated views or 3D sensing.
+- For the local assignment prototype, send the CAD render, a numbered/colored view generated from the mask, and the real photo to an Ollama vision-language model. Ask it to return one structured status per mapped instance: present, absent, misaligned, or uncertain, plus confidence, evidence, and a normalized observed box when visible. This is zero-shot AI assistance; the user can choose the classic OpenCV baseline instead.
 - Segment/detect part instances with a trained instance-segmentation model (for example, a model fine-tuned on labeled production photos). Use CAD renders as synthetic training data with lighting, background, pose, and occlusion randomization; validate on real images.
 - Associate detected instances with CAD/BOM instances using class/name, appearance embeddings, geometry, and assembly constraints (Hungarian assignment or equivalent), with confidence and an explicit unmatched state.
 
@@ -44,4 +45,4 @@ CAD/BOM + camera setup → CAD reference generation → calibrated image capture
                      tolerance rules → visual report + human review → traceable storage
 ```
 
-The intern sample demonstrates the input mapping, overlays, and a baseline presence signal. Reliable location/dimension inspection needs camera calibration, ground-truth measurements, and validation data from the intended capture setup.
+The intern sample includes a local vision-language-model option for per-part presence and qualitative misalignment review, alongside a classical baseline. Reliable location/dimension inspection still needs camera calibration, ground-truth measurements, and validation data from the intended capture setup. A zero-shot model response is not a production inspection guarantee.
