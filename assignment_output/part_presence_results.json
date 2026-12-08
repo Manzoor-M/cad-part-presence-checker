@@ -1,0 +1,322 @@
+[
+  {
+    "Part": "box",
+    "Stencil value": 2,
+    "Status": "Present",
+    "Presence score": 0.97,
+    "Texture std": 19.4,
+    "Edge fraction": 0.008,
+    "Mask pixels": 2672169,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+    "Stencil value": 29,
+    "Status": "Not visible in CAD mask",
+    "Presence score": 0.0,
+    "Texture std": 0.0,
+    "Edge fraction": 0.0,
+    "Mask pixels": 0,
+    "CAD regions": 0
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+    "Stencil value": 30,
+    "Status": "Not visible in CAD mask",
+    "Presence score": 0.0,
+    "Texture std": 0.0,
+    "Edge fraction": 0.0,
+    "Mask pixels": 0,
+    "CAD regions": 0
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+    "Stencil value": 27,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 46.5,
+    "Edge fraction": 0.172,
+    "Mask pixels": 3107,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+    "Stencil value": 28,
+    "Status": "Too small to inspect",
+    "Presence score": 1.0,
+    "Texture std": 27.5,
+    "Edge fraction": 0.278,
+    "Mask pixels": 18,
+    "CAD regions": 0
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+    "Stencil value": 25,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 26.5,
+    "Edge fraction": 0.068,
+    "Mask pixels": 31493,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+    "Stencil value": 26,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 24.4,
+    "Edge fraction": 0.078,
+    "Mask pixels": 20102,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+    "Stencil value": 22,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 33.8,
+    "Edge fraction": 0.087,
+    "Mask pixels": 20258,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+    "Stencil value": 23,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 32.4,
+    "Edge fraction": 0.089,
+    "Mask pixels": 24811,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+    "Stencil value": 24,
+    "Status": "Absent",
+    "Presence score": 0.097,
+    "Texture std": 1.9,
+    "Edge fraction": 0.001,
+    "Mask pixels": 30763,
+    "CAD regions": 1
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+    "Stencil value": 31,
+    "Status": "Not visible in CAD mask",
+    "Presence score": 0.0,
+    "Texture std": 0.0,
+    "Edge fraction": 0.0,
+    "Mask pixels": 0,
+    "CAD regions": 0
+  },
+  {
+    "Part": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+    "Stencil value": 32,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 45.5,
+    "Edge fraction": 0.126,
+    "Mask pixels": 5565,
+    "CAD regions": 1
+  },
+  {
+    "Part": "large_washer_1",
+    "Stencil value": 10,
+    "Status": "Absent",
+    "Presence score": 0.027,
+    "Texture std": 0.5,
+    "Edge fraction": 0.0,
+    "Mask pixels": 23418,
+    "CAD regions": 1
+  },
+  {
+    "Part": "large_washer_2",
+    "Stencil value": 9,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 27.6,
+    "Edge fraction": 0.055,
+    "Mask pixels": 17200,
+    "CAD regions": 1
+  },
+  {
+    "Part": "large_washer_3",
+    "Stencil value": 8,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 26.9,
+    "Edge fraction": 0.062,
+    "Mask pixels": 12775,
+    "CAD regions": 1
+  },
+  {
+    "Part": "large_washer_4",
+    "Stencil value": 7,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 24.2,
+    "Edge fraction": 0.044,
+    "Mask pixels": 25535,
+    "CAD regions": 1
+  },
+  {
+    "Part": "large_washer_5",
+    "Stencil value": 6,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 17.3,
+    "Edge fraction": 0.047,
+    "Mask pixels": 14443,
+    "CAD regions": 1
+  },
+  {
+    "Part": "M10_nuts_1",
+    "Stencil value": 15,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 22.9,
+    "Edge fraction": 0.076,
+    "Mask pixels": 105,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M10_nuts_2",
+    "Stencil value": 14,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 31.6,
+    "Edge fraction": 0.153,
+    "Mask pixels": 72,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M10_nuts_3",
+    "Stencil value": 13,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 43.1,
+    "Edge fraction": 0.02,
+    "Mask pixels": 199,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M10_nuts_4",
+    "Stencil value": 12,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 29.8,
+    "Edge fraction": 0.081,
+    "Mask pixels": 211,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M10_nuts_5",
+    "Stencil value": 11,
+    "Status": "Present",
+    "Presence score": 0.891,
+    "Texture std": 17.8,
+    "Edge fraction": 0.031,
+    "Mask pixels": 291,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M8_nuts_1",
+    "Stencil value": 20,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 29.9,
+    "Edge fraction": 0.051,
+    "Mask pixels": 394,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M8_nuts_2",
+    "Stencil value": 21,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 21.6,
+    "Edge fraction": 0.101,
+    "Mask pixels": 109,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M8_nuts_3",
+    "Stencil value": 16,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 34.3,
+    "Edge fraction": 0.039,
+    "Mask pixels": 6916,
+    "CAD regions": 1
+  },
+  {
+    "Part": "M8_nuts_4",
+    "Stencil value": 19,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 21.5,
+    "Edge fraction": 0.083,
+    "Mask pixels": 84,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M8_nuts_5",
+    "Stencil value": 18,
+    "Status": "Present",
+    "Presence score": 0.943,
+    "Texture std": 18.9,
+    "Edge fraction": 0.009,
+    "Mask pixels": 114,
+    "CAD regions": 0
+  },
+  {
+    "Part": "M8_nuts_6",
+    "Stencil value": 17,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 26.4,
+    "Edge fraction": 0.064,
+    "Mask pixels": 267,
+    "CAD regions": 0
+  },
+  {
+    "Part": "side_cover",
+    "Stencil value": 1,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 48.5,
+    "Edge fraction": 0.107,
+    "Mask pixels": 4333,
+    "CAD regions": 1
+  },
+  {
+    "Part": "slanted_plate",
+    "Stencil value": 3,
+    "Status": "Present",
+    "Presence score": 0.774,
+    "Texture std": 15.5,
+    "Edge fraction": 0.02,
+    "Mask pixels": 358,
+    "CAD regions": 0
+  },
+  {
+    "Part": "small_washer_1",
+    "Stencil value": 5,
+    "Status": "Present",
+    "Presence score": 1.0,
+    "Texture std": 25.3,
+    "Edge fraction": 0.051,
+    "Mask pixels": 531,
+    "CAD regions": 1
+  },
+  {
+    "Part": "small_washer_2",
+    "Stencil value": 4,
+    "Status": "Present",
+    "Presence score": 0.536,
+    "Texture std": 10.2,
+    "Edge fraction": 0.021,
+    "Mask pixels": 700,
+    "CAD regions": 1
+  }
+]

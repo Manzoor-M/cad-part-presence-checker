@@ -1,0 +1,11 @@
+The data contains the following:
+1. Images of a physical part : <>_Real.jpeg
+2. Image of the digital CAD model: <>_CAD.png
+3. A mask generated from the cad model (where part name is given in the json file and the pixel value provided for the same part): <>_Mask.png
+4. The json containing list of parts: <>_PartNamesToPixelMap.json
+
+Problem Statement 1 (working code): The goal is to devise a working sample to know if all the parts in the CAD image are available in the  real image. Identify if a part listed in the json is present or absent in the real image.
+1. Display/highlight the parts present in Real and CAD image
+2. Display/Highlight the parts absent in Real Image
+
+Problem Statement 2:  Device a high level architecture in case we also want to know if the parts present are at the correct location or correct dimensions compared to the CAD image.

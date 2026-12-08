@@ -1,0 +1,7 @@
+# Local Python environment and generated cache
+.venv/
+__pycache__/
+*.py[cod]
+
+# Original ZIP is redundant with the extracted assignment_data folder
+drive-download-*.zip
