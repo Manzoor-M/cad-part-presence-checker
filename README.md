@@ -23,15 +23,15 @@ The included assignment sample is selected by default. Choose a different suppli
 
 ## Enable the local AI mode
 
-The AI mode runs on your computer through [Ollama](https://ollama.com/); it does not use a paid API or send images to a remote service. Use Ollama 0.12.7 or newer, install it, and download a vision model once:
+The AI mode runs on your computer through [Ollama](https://ollama.com/); it does not use a paid API or send images to a remote service. It inspects visible parts one crop at a time, so a full sample can take several minutes. Results are cached for matching inputs during the current app session. Use Ollama 0.12.7 or newer, install it, and download a vision model once:
 
 ```bash
-ollama pull qwen3-vl:4b
+ollama pull qwen3-vl:4b-instruct
 ```
 
-Keep Ollama running, start the Streamlit app, and select **Local AI vision (Ollama)**. The default model is `qwen3-vl:4b`; a smaller `qwen3-vl:2b` can be entered in the sidebar if the computer has limited memory. The model files require a one-time download, but there is no API charge.
+Keep Ollama running, start the Streamlit app, and select **Local AI vision (Ollama)**. The default model is `qwen3-vl:4b-instruct`. The plain `qwen3-vl:4b` tag can spend its response budget reasoning without returning the result format this app needs, so use the instruction tag. The model files require a one-time download, but there is no API charge.
 
-The AI receives the CAD render, a numbered CAD mask overlay, and the real photo. It returns per-part status, confidence, visual evidence, and an optional observed location box. Statuses are **Present**, **Absent**, **Misaligned**, or **Uncertain**. Parts missing from the mask or too small to inspect are reported separately from the model result.
+The AI compares one outlined CAD part crop with the corresponding area in the real photo, then returns a status, confidence, and short evidence note. Checking parts individually prevents the model from reusing one whole-image location for every row. OpenCV texture and edge evidence flags conflicts, and a circle detector cross-checks the large washer instances. Statuses are **Present**, **Absent**, **Misaligned**, or **Uncertain**. Parts missing from the mask or too small to inspect are reported separately.
 
 ## Classic CV baseline
 
@@ -39,7 +39,7 @@ Select **Classic CV baseline** when Ollama is unavailable. This keeps the origin
 
 ## Results and limits
 
-Both modes show the CAD reference, the real-photo findings, and a part-by-part table. The app can download the results as JSON and the annotated comparison image. In AI mode, orange boxes mark model-located parts it judged misaligned; confidence and the model's short evidence note appear in the table.
+Both modes show the CAD reference, the real-photo findings, and a part-by-part table. The app can download the results as JSON and the annotated comparison image. In AI mode, the table includes model confidence and a short evidence note. The real-photo outlines mark the expected part locations; they do not represent a calibrated alignment measurement.
 
 The local VLM is a zero-shot assistant, not a model trained on this assembly. Its judgments can be wrong, especially for tiny, occluded, or visually similar parts. The supplied images are not enough to train a dependable custom detector. Review uncertain results and validate against labeled photos from the intended camera setup before using the output as an inspection decision. The app does not measure physical dimensions.
 
