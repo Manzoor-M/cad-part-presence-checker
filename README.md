@@ -41,6 +41,8 @@ Select **Classic CV baseline** when Ollama is unavailable. This keeps the origin
 
 Both modes show the CAD reference, the real-photo findings, and a part-by-part table. The app can download the results as JSON and the annotated comparison image. In AI mode, the table includes model confidence and a short evidence note. The real-photo outlines mark the expected part locations; they do not represent a calibrated alignment measurement.
 
+The current app checks only part IDs included in the provided mask and JSON. It cannot discover additional physical components that have no map entry. For that, the next stage is an independent detector on the real photo followed by CAD/BOM association, with unmatched detections shown as candidates for review.
+
 The local VLM is a zero-shot assistant, not a model trained on this assembly. Its judgments can be wrong, especially for tiny, occluded, or visually similar parts. The supplied images are not enough to train a dependable custom detector. Review uncertain results and validate against labeled photos from the intended camera setup before using the output as an inspection decision. The app does not measure physical dimensions.
 
 For accurate position and dimension checks, see [ARCHITECTURE.md](ARCHITECTURE.md). That design uses camera calibration and registration, part detection/association, and calibrated depth or 3D scans where physical measurements are required.

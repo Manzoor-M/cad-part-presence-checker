@@ -524,6 +524,7 @@ with right:
 
 st.subheader("Part-by-part result")
 st.dataframe(results, use_container_width=True, hide_index=True)
+st.warning("This check is limited to part IDs supplied by the CAD mask and JSON map. It does not discover extra physical components missing from that map; inspect the real photo for unlisted parts. A separate real-image detector and unmatched-object review stage is needed for that case.")
 counts = {status: sum(row["Status"] == status for row in results) for status in {row["Status"] for row in results}}
 st.caption(" · ".join(f"{count} {status.lower()}" for status, count in sorted(counts.items())) + f" · {len(results)} mapped entries")
 st.download_button("Download results as JSON", json.dumps(results, indent=2), file_name="part_presence_results.json", mime="application/json")

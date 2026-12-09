@@ -18,6 +18,7 @@
 - For the local assignment prototype, crop each visible mask instance from the CAD render and the matching image area from the real photo. Outline the expected CAD part, then ask a local Ollama vision-language model for one structured status: present, absent, misaligned, or uncertain, with confidence and a short evidence note. Cross-check conflicting Present/Absent results with local texture and edge evidence; use a circular-feature detector for the large washer family. Send unresolved disagreements to review. This remains zero-shot assistance and assumes roughly matching framing; the user can choose the classic OpenCV baseline instead.
 - Segment/detect part instances with a trained instance-segmentation model (for example, a model fine-tuned on labeled production photos). Use CAD renders as synthetic training data with lighting, background, pose, and occlusion randomization; validate on real images.
 - Associate detected instances with CAD/BOM instances using class/name, appearance embeddings, geometry, and assembly constraints (Hungarian assignment or equivalent), with confidence and an explicit unmatched state.
+- Detect physical components independently of the CAD mask. Compare those proposals against matched CAD/BOM instances and report unmatched real detections as **unmapped candidates** for review. This is required to notice a physical component that exists in the photo but has no mask/JSON entry; the current sample app only checks mapped entries.
 
 ## 4. Compare position and dimensions
 
